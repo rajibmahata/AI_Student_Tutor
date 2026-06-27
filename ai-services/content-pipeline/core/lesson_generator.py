@@ -1,6 +1,6 @@
 from typing import List
 from openai import AsyncAzureOpenAI
-from ..models.schemas import ExtractedChunk, GeneratedLesson
+from models.schemas import ExtractedChunk, GeneratedLesson
 from uuid import uuid4
 
 

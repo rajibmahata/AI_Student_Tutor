@@ -1,8 +1,8 @@
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from openai import AsyncAzureOpenAI
-from .agent.tutor_agent import TutorAgent
-from .agent.voice_interface import SpeechService, VoiceInterface
-from .models.schemas import ConversationContext
+from agent.tutor_agent import TutorAgent
+from agent.voice_interface import SpeechService, VoiceInterface
+from models.schemas import ConversationContext
 from uuid import UUID, uuid4
 import json
 import os

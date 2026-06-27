@@ -1,6 +1,6 @@
 from typing import List, Optional, Dict
 from openai import AsyncAzureOpenAI
-from ..models.schemas import ConversationContext, TutorResponse, ConversationRole
+from models.schemas import ConversationContext, TutorResponse, ConversationRole
 
 
 class TutorAgent:

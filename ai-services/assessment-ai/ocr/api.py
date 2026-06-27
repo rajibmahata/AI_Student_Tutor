@@ -1,5 +1,5 @@
 from fastapi import FastAPI, UploadFile, File, Form
-from .ocr.grader import SubjectiveGrader
+from ocr.grader import SubjectiveGrader
 
 app = FastAPI(title="AI Subjective Assessment", version="1.0.0")
 grader = SubjectiveGrader()

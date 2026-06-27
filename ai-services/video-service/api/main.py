@@ -1,6 +1,6 @@
 from fastapi import FastAPI, BackgroundTasks
-from .core.pipeline import VideoPipeline
-from .core.schemas import VideoScript
+from core.pipeline import VideoPipeline
+from core.schemas import VideoScript
 import os
 
 app = FastAPI(title="AI Video Service", version="1.0.0")

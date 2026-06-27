@@ -2,7 +2,7 @@ from azure.ai.documentintelligence import DocumentIntelligenceClient
 from azure.core.credentials import AzureKeyCredential
 from typing import List
 from uuid import uuid4
-from ..models.schemas import PdfExtractionRequest, ExtractedChunk
+from models.schemas import PdfExtractionRequest, ExtractedChunk
 
 
 class PdfExtractor:

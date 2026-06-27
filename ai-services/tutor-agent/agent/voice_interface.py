@@ -1,6 +1,6 @@
 import asyncio
 from typing import AsyncGenerator
-from ..models.schemas import ConversationContext
+from models.schemas import ConversationContext
 
 
 class SpeechService:

@@ -1,6 +1,6 @@
 from fastapi import FastAPI
-from .core.generator import AssessmentGenerator, AutoGrader
-from .models.schemas import AssessmentRequest
+from core.generator import AssessmentGenerator, AutoGrader
+from models.schemas import AssessmentRequest
 
 app = FastAPI(title="AI Assessment Service", version="1.0.0")
 
@@ -44,7 +44,7 @@ async def generate_assessment(request: AssessmentRequest):
 @app.post("/grade")
 async def grade_answer(question_id: str, student_answer: str, correct_answer: str):
     """Grade a single answer."""
-    from ..models.schemas import GeneratedQuestion, QuestionType
+    from models.schemas import GeneratedQuestion, QuestionType
     from uuid import UUID
 
     question = GeneratedQuestion(

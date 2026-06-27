@@ -1,5 +1,5 @@
 from typing import Optional, Tuple
-from .schemas import OcrResult, DiagramAnalysis, SubjectiveEvaluation
+from ocr.schemas import OcrResult, DiagramAnalysis, SubjectiveEvaluation
 from uuid import uuid4
 
 

@@ -1,6 +1,6 @@
 from typing import List
 from uuid import uuid4
-from ..models.schemas import (
+from models.schemas import (
     AssessmentRequest, GeneratedAssessment, GeneratedQuestion,
     QuestionType, McqOption, MatchPair
 )

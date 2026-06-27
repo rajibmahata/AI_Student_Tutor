@@ -1,5 +1,5 @@
 from typing import List
-from .schemas import VideoScript, Scene
+from schemas import VideoScript, Scene
 from uuid import uuid4
 
 
