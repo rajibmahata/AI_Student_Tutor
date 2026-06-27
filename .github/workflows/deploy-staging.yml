@@ -1,0 +1,44 @@
+name: Deploy Staging
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  ACR_NAME: 'acraitutorstaging'
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/login@v2
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      - name: Build & Push API
+        run: |
+          az acr build --registry $ACR_NAME --image ai-tutor-api:staging-${{ github.sha }} -f Dockerfile.api .
+      - name: Build & Push AI Services
+        run: |
+          az acr build --registry $ACR_NAME --image ai-tutor-ai:staging-${{ github.sha }} -f Dockerfile.ai .
+      - name: Build & Push Web
+        run: |
+          az acr build --registry $ACR_NAME --image ai-tutor-web:staging-${{ github.sha }} -f Dockerfile.web .
+
+      - name: Deploy to AKS Staging
+        run: |
+          az aks get-credentials --resource-group rg-ai-tutor-staging --name aks-ai-tutor-staging
+          kubectl set image deployment/api api=$ACR_NAME.azurecr.io/ai-tutor-api:staging-${{ github.sha }} -n staging
+          kubectl set image deployment/ai-services ai-services=$ACR_NAME.azurecr.io/ai-tutor-ai:staging-${{ github.sha }} -n staging
+          kubectl set image deployment/web web=$ACR_NAME.azurecr.io/ai-tutor-web:staging-${{ github.sha }} -n staging
+
+      - name: Run Smoke Tests
+        run: |
+          sleep 30
+          curl -f https://staging.ai-student-tutor.com/health || exit 1
+
+      - name: Run Integration Tests
+        run: |
+          npx newman run test/postman/ai-student-tutor.postman_collection.json --env-var baseUrl=https://staging.ai-student-tutor.com

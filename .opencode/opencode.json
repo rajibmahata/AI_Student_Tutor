@@ -1,0 +1,29 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "sdlc-orchestrator",
+  "instructions": [
+    ".opencode/references/functional-spec.md",
+    ".opencode/references/technical-architecture.md",
+    ".opencode/references/cost-estimate.md"
+  ],
+  "permission": {
+    "edit": "ask",
+    "bash": {
+      "*": "ask",
+      "ls *": "allow",
+      "git status": "allow",
+      "git diff": "allow",
+      "git log *": "allow",
+      "mkdir *": "allow",
+      "find *": "allow",
+      "which *": "allow",
+      "python3 *": "allow",
+      "npm *": "allow",
+      "dotnet *": "allow",
+      "docker *": "allow",
+      "pip *": "allow",
+      "node *": "allow",
+      "npx *": "allow"
+    }
+  }
+}

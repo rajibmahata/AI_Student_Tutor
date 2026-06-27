@@ -1,0 +1,49 @@
+name: Deploy Production
+
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+env:
+  ACR_NAME: 'acraitutorprod'
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/login@v2
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS_PRODUCTION }}
+
+      - name: Promote Staging Images to Prod
+        run: |
+          az acr import --name $ACR_NAME --source acraitutorstaging.azurecr.io/ai-tutor-api:staging-${{ github.sha }} --image ai-tutor-api:prod-${{ github.sha }}
+          az acr import --name $ACR_NAME --source acraitutorstaging.azurecr.io/ai-tutor-ai:staging-${{ github.sha }} --image ai-tutor-ai:prod-${{ github.sha }}
+          az acr import --name $ACR_NAME --source acraitutorstaging.azurecr.io/ai-tutor-web:staging-${{ github.sha }} --image ai-tutor-web:prod-${{ github.sha }}
+
+      - name: Run Database Migrations
+        run: |
+          az aks get-credentials --resource-group rg-ai-tutor-prod --name aks-ai-tutor-prod
+          kubectl run migration --image=$ACR_NAME.azurecr.io/ai-tutor-api:prod-${{ github.sha }} --restart=Never -n prod -- dotnet Api.dll --migrate
+          kubectl wait --for=condition=complete job/migration -n prod --timeout=120s
+
+      - name: Deploy to Production AKS
+        run: |
+          kubectl set image deployment/api api=$ACR_NAME.azurecr.io/ai-tutor-api:prod-${{ github.sha }} -n prod
+          kubectl set image deployment/ai-services ai-services=$ACR_NAME.azurecr.io/ai-tutor-ai:prod-${{ github.sha }} -n prod
+          kubectl set image deployment/web web=$ACR_NAME.azurecr.io/ai-tutor-web:prod-${{ github.sha }} -n prod
+          kubectl rollout status deployment/api -n prod --timeout=5m
+          kubectl rollout status deployment/ai-services -n prod --timeout=5m
+
+      - name: Smoke Test Production
+        run: |
+          sleep 30
+          curl -f https://api.ai-student-tutor.com/health || exit 1
+          curl -f https://app.ai-student-tutor.com || exit 1
+
+      - name: Notify Success
+        run: |
+          echo "Deployment to production complete. Version: ${{ github.sha }}"

@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>AiStudentTutor.Api</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="MediatR" Version="12.2.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.0" />
+    <PackageReference Include="FluentValidation" Version="11.9.0" />
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="11.9.0" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.5.0" />
+    <PackageReference Include="Microsoft.AspNetCore.SignalR" Version="1.1.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Shared\Kernel\AiStudentTutor.Shared.Kernel.csproj" />
+    <ProjectReference Include="..\Shared\Contracts\AiStudentTutor.Shared.Contracts.csproj" />
+    <ProjectReference Include="..\Modules\Identity\AiStudentTutor.Modules.Identity.csproj" />
+    <ProjectReference Include="..\Modules\Students\AiStudentTutor.Modules.Students.csproj" />
+    <ProjectReference Include="..\Modules\Tutors\AiStudentTutor.Modules.Tutors.csproj" />
+    <ProjectReference Include="..\Modules\Content\AiStudentTutor.Modules.Content.csproj" />
+    <ProjectReference Include="..\Modules\Assessment\AiStudentTutor.Modules.Assessment.csproj" />
+    <ProjectReference Include="..\Modules\Analytics\AiStudentTutor.Modules.Analytics.csproj" />
+    <ProjectReference Include="..\Modules\Notifications\AiStudentTutor.Modules.Notifications.csproj" />
+    <ProjectReference Include="..\Modules\Reporting\AiStudentTutor.Modules.Reporting.csproj" />
+    <ProjectReference Include="..\Infrastructure\AiStudentTutor.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

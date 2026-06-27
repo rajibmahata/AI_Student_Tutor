@@ -1,0 +1,136 @@
+{
+  "sprint": "sprint-002",
+  "phase": 2,
+  "phase_name": "Content & Assessment Core",
+  "start_date": "2026-06-26",
+  "end_date": "2026-06-26",
+  "status": "completed",
+  "stories": ["STORY-009","STORY-010","STORY-011","STORY-012","STORY-013","STORY-014","STORY-015"],
+  "tasks": [
+    {
+      "id": "TASK-017",
+      "story": null,
+      "description": "Architect: Design Content Module contracts, AI pipeline Service Bus events, Assessment engine schema, API contracts between Content/Assessment",
+      "assignee": "architect",
+      "status": "in_progress",
+      "artifacts": [".opencode/state/architecture-decisions.md"],
+"completed_at": "2026-06-26"},
+    {
+      "id": "TASK-017",
+      "story": null,
+      "description": "Architect: Design Content Module contracts, AI pipeline Service Bus events, Assessment engine schema, API contracts between Content/Assessment",
+      "assignee": "architect",
+      "status": "done",
+      "artifacts": [".opencode/state/architecture-decisions.md"],
+
+
+
+
+"completed_at": "2026-06-26"
+    },
+    {
+      "id": "TASK-018",
+      "story": "STORY-009",
+      "description": "Backend Dev 1: Content Module — PDF upload endpoint, Blob Storage integration, metadata CRUD, versioning, Service Bus event publisher",
+      "assignee": "backend-dev-1",
+      "status": "done",
+      "artifacts": ["src/Modules/Content/"],
+
+
+
+
+
+"completed_at": "2026-06-26"
+    },
+    {
+      "id": "TASK-019",
+      "story": "STORY-011",
+      "description": "Backend Dev 1: Tutor validation workflow — Approve/Reject/Modify endpoints, audit logging, review queue queries, status state machine",
+      "assignee": "backend-dev-1",
+      "status": "done",
+      "artifacts": ["src/Modules/Content/", "src/Modules/Notifications/"],
+      "completed_at": "2026-06-26"
+    },
+    {
+      "id": "TASK-020",
+      "story": "STORY-012",
+      "description": "Backend Dev 1: Assessment Module — test generation, question storage, answer submission, scoring engine, attempt history",
+      "assignee": "backend-dev-1",
+      "status": "done",
+      "artifacts": ["src/Modules/Assessment/"],
+      "completed_at": "2026-06-26"
+    },
+    {
+      "id": "TASK-021",
+      "story": "STORY-010",
+      "description": "Backend Dev 2: AI Content Pipeline — Python FastAPI services: PDF extraction (Azure Doc Intelligence), chunking + embeddings (ChromaDB), lesson generator (GPT-4o), Service Bus consumer",
+      "assignee": "backend-dev-2",
+      "status": "done",
+      "artifacts": ["ai-services/content-pipeline/"],
+      "completed_at": "2026-06-26"
+    },
+    {
+      "id": "TASK-022",
+      "story": "STORY-012",
+      "description": "Backend Dev 2: Assessment AI — MCQ generator (GPT-4o), fill-in-blank generator, match-the-following generator, auto-scoring service",
+      "assignee": "backend-dev-2",
+      "status": "done",
+      "artifacts": ["ai-services/assessment-ai/"],
+      "completed_at": "2026-06-26"
+    },
+    {
+      "id": "TASK-023",
+      "story": "STORY-013",
+      "description": "Frontend Dev 2: Admin content upload UI — file picker, metadata form, progress bar, upload history list with statuses",
+      "assignee": "frontend-dev-2",
+      "status": "done",
+      "artifacts": ["app/modules/admin/AdminUploadScreen.tsx"],
+      "completed_at": "2026-06-26"
+    },
+    {
+      "id": "TASK-024",
+      "story": "STORY-014",
+      "description": "Frontend Dev 2: Tutor content review interface — split view (PDF + AI lesson), approve/reject/modify actions, review history",
+      "assignee": "frontend-dev-2",
+      "status": "done",
+      "artifacts": ["app/modules/tutor/content-review/ContentReviewScreen.tsx"],
+      "completed_at": "2026-06-26"
+    },
+    {
+      "id": "TASK-025",
+      "story": "STORY-015",
+      "description": "Frontend Dev 1: Student assessment UI — MCQ screen with options, fill-in-blank with input, match-the-following drag/drop, results screen with score breakdown, retake flow",
+      "assignee": "frontend-dev-1",
+      "status": "done",
+      "artifacts": ["app/modules/student/assessments/AssessmentScreen.tsx"],
+      "completed_at": "2026-06-26"
+    },
+    {
+      "id": "TASK-026",
+      "story": null,
+      "description": "Architect: Code Review — validate Content Module, AI pipeline contracts, Assessment engine, and frontend against ADRs",
+      "assignee": "architect",
+      "status": "done",
+      "artifacts": [".opencode/state/architecture-decisions.md"],
+      "completed_at": "2026-06-26"
+    },
+    {
+      "id": "TASK-027",
+      "story": null,
+      "description": "QA Functional: Test content upload API, AI pipeline flow, assessment scoring accuracy, tutor validation workflow",
+      "assignee": "qa-functional",
+      "status": "done",
+      "artifacts": [".opencode/state/qa-functional-report-s002.md"],
+      "completed_at": "2026-06-26"
+    },
+    {
+      "id": "TASK-028",
+      "story": null,
+      "description": "QA UI: Test upload UI, review interface, assessment screens across platforms — accessibility, responsiveness, error states",
+      "assignee": "qa-ui",
+      "status": "done",
+      "artifacts": [".opencode/state/qa-ui-report-s002.md"],
+      "completed_at": "2026-06-26"
+    }
+  ]
+}

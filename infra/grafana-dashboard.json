@@ -1,0 +1,58 @@
+apiVersion: 1
+
+providers:
+  - name: 'Azure Monitor'
+    type: azure-monitor
+    access: proxy
+    orgId: 1
+
+datasources:
+  - name: Application Insights
+    type: grafana-azure-monitor-datasource
+    access: proxy
+    jsonData:
+      subscriptionId: ${AZURE_SUBSCRIPTION_ID}
+      appInsightsAppId: ${APP_INSIGHTS_APP_ID}
+
+dashboards:
+  - title: 'AI Student Tutor — Platform Overview'
+    panels:
+      - title: 'Active Students (24h)'
+        type: stat
+        targets: [{ query: "customEvents | where name == 'StudentLogin' | summarize count() by bin(timestamp, 1h)" }]
+        gridPos: { x: 0, y: 0, w: 6, h: 4 }
+
+      - title: 'API Response Time (P95)'
+        type: graph
+        targets: [{ query: "requests | summarize percentile(duration, 95) by bin(timestamp, 1m)" }]
+        gridPos: { x: 6, y: 0, w: 12, h: 8 }
+
+      - title: 'Error Rate (%)'
+        type: graph
+        targets: [{ query: "requests | summarize errorRate = (countif(success == false) * 100.0 / count()) by bin(timestamp, 1m)" }]
+        gridPos: { x: 0, y: 4, w: 6, h: 8 }
+
+      - title: 'AI Service Latency'
+        type: heatmap
+        targets: [{ query: "dependencies | where type == 'HTTP' and target contains 'openai' | project timestamp, duration" }]
+        gridPos: { x: 0, y: 12, w: 18, h: 6 }
+
+      - title: 'Content Generated (Daily)'
+        type: bargauge
+        targets: [{ query: "customEvents | where name == 'ContentGenerated' | summarize count() by bin(timestamp, 1d)" }]
+        gridPos: { x: 0, y: 18, w: 9, h: 6 }
+
+      - title: 'Assessments Taken (Daily)'
+        type: bargauge
+        targets: [{ query: "customEvents | where name == 'AssessmentSubmitted' | summarize count() by bin(timestamp, 1d)" }]
+        gridPos: { x: 9, y: 18, w: 9, h: 6 }
+
+      - title: 'Azure OpenAI Cost ($/day)'
+        type: stat
+        targets: [{ query: "customMetrics | where name == 'OpenAICost' | summarize sum(value) by bin(timestamp, 1d)" }]
+        gridPos: { x: 0, y: 24, w: 6, h: 4 }
+
+      - title: 'Top Subjects by Engagement'
+        type: table
+        targets: [{ query: "customEvents | where name == 'SubjectEngaged' | summarize count() by subject | order by count_ desc" }]
+        gridPos: { x: 6, y: 24, w: 12, h: 6 }

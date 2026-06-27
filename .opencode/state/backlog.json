@@ -1,0 +1,640 @@
+[
+  {
+    "id": "STORY-001",
+    "title": "Identity Module — Azure AD B2C Integration & JWT Auth",
+    "phase": 1,
+    "module": "Identity",
+    "description": "As a platform administrator, I want secure role-based authentication via Azure AD B2C so that Students, Tutors, Principals, and Super Admins can log in with their respective permissions.",
+    "acceptance_criteria": [
+      "Azure AD B2C tenant configured with user flows for sign-up/sign-in",
+      "JWT tokens issued with role claims (Student, Tutor, Principal, SuperAdmin)",
+      ".NET 8 Identity Module validates JWT and enforces role-based authorization",
+      "API endpoints return 401 for unauthenticated, 403 for unauthorized access",
+      "Token refresh flow implemented"
+    ],
+    "priority": "P0",
+    "status": "done",
+    "assignee": "backend-dev-1",
+    "sprint": "sprint-001"
+  },
+  {
+    "id": "STORY-002",
+    "title": "Navigation Shell — Role-Based Routing",
+    "phase": 1,
+    "module": "Identity",
+    "description": "As a user, I want the app to route me to the correct dashboard based on my role after login so I only see features relevant to me.",
+    "acceptance_criteria": [
+      "React Navigation configured with role-based stack navigators",
+      "Student role routes to Student stack (dashboard, learning journey, assessments)",
+      "Tutor role routes to Tutor stack (dashboard, content review, notifications)",
+      "Principal role routes to Principal stack (dashboard, notifications)",
+      "Super Admin role routes to Super Admin stack (dashboard, user management)",
+      "Deep linking works for notification navigation",
+      "Bottom tab navigation visible per role"
+    ],
+    "priority": "P0",
+    "status": "done",
+    "assignee": "frontend-dev-2",
+    "sprint": "sprint-001"
+  },
+  {
+    "id": "STORY-003",
+    "title": "Student Registration with AI Profile Creation",
+    "phase": 1,
+    "module": "Students",
+    "description": "As a student, I want to register with my personal details, location, and learning preferences so the AI can build my personalized learning profile.",
+    "acceptance_criteria": [
+      "Registration form captures: Name, Age, Gender, Class, School",
+      "Location fields: Country, State, District, Address",
+      "Learning Preferences: Preferred Language (multi-select), Learning Style",
+      "API validates all required fields, returns 201 with student ID",
+      "AI profile is created immediately upon registration",
+      "Student is redirected to their dashboard after successful registration",
+      "Form works on iOS, Android, and Web"
+    ],
+    "priority": "P0",
+    "status": "done",
+    "assignee": "backend-dev-1",
+    "sprint": "sprint-001"
+  },
+  {
+    "id": "STORY-004",
+    "title": "Tutor Registration with Document Upload",
+    "phase": 1,
+    "module": "Tutors",
+    "description": "As a tutor applicant, I want to register with my qualifications and upload supporting documents so I can be verified and start mentoring students.",
+    "acceptance_criteria": [
+      "Registration captures: Name, Contact, Subjects Taught, Experience years",
+      "Document upload: Degrees, Certifications (PDF/image, max 10MB each)",
+      "Qualification fields: multi-select subjects, experience dropdown",
+      "Files stored in Azure Blob Storage with proper access control",
+      "Registration status set to 'pending_verification'",
+      "API returns 201 with tutor application ID",
+      "Confirmation screen shown after submission"
+    ],
+    "priority": "P0",
+    "status": "backlog",
+    "assignee": "backend-dev-1",
+    "sprint": null
+  },
+  {
+    "id": "STORY-005",
+    "title": "Base Dashboards — UI Shells for All Roles",
+    "phase": 1,
+    "module": "Dashboards",
+    "description": "As a user of any role, I want a dashboard that shows relevant widgets with sample/placeholder data so I can validate the UX before real data integration in Phase 2.",
+    "acceptance_criteria": [
+      "Student Dashboard: Greeting header, Progress card, Continue Learning, Upcoming Tests, Achievements, Subject Performance chart",
+      "Tutor Dashboard: Assigned Students list, Activity feed, Student Performance cards, AI Analytics placeholder",
+      "Principal Dashboard: Institution-wide student overview, Tutor performance cards, Platform analytics",
+      "Super Admin Dashboard: Platform-wide metrics, User management placeholder, Organization analytics",
+      "All dashboards use Tamagui components with dark/light mode",
+      "Pull-to-refresh on all dashboards",
+      "Skeleton loading states for all widgets",
+      "Empty states for new users"
+    ],
+    "priority": "P0",
+    "status": "done",
+    "assignee": "frontend-dev-1",
+    "sprint": "sprint-001"
+  },
+  {
+    "id": "STORY-006",
+    "title": "Environment Setup — Dev Infrastructure & CI/CD Bootstrap",
+    "phase": 1,
+    "module": "Infrastructure",
+    "description": "As a developer, I need a fully configured development environment with CI/CD pipelines so I can build, test, and deploy code continuously.",
+    "acceptance_criteria": [
+      "Azure resource group created with Dev-tier resources per cost estimate",
+      "Azure SQL Database provisioned (Basic/Serverless)",
+      "Azure Cosmos DB provisioned (Serverless)",
+      "Azure Blob Storage configured with containers for PDFs, videos, uploads",
+      "Azure Cache for Redis provisioned (Basic C0)",
+      "AKS cluster created with single small node for Dev",
+      "Azure AD B2C tenant configured",
+      "GitHub Actions CI pipeline: build + test on PR for affected modules",
+      "GitHub Actions CD pipeline: deploy to Dev AKS on merge to main",
+      "Dockerfiles for .NET API, Python services, and frontend web",
+      "Key Vault with all connection strings and secrets"
+    ],
+    "priority": "P1",
+    "status": "done",
+    "assignee": "devops",
+    "sprint": "sprint-001"
+  },
+  {
+    "id": "STORY-007",
+    "title": "Design System Foundation — Colors, Typography, Component Library",
+    "phase": 1,
+    "module": "Shared",
+    "description": "As a frontend developer, I want a comprehensive design system that covers all roles and platforms so UIs are consistent and development is faster.",
+    "acceptance_criteria": [
+      "Color palette defined: primary, secondary, success, warning, error, neutral scale",
+      "Typography scale: h1-h4, body, caption with weights and sizes for mobile/web",
+      "Component specs for: Button (variants, sizes, states), Card, Input, Modal, Chart, DataTable",
+      "Voice UI components: VoiceButton (idle/listening/processing/speaking states), WaveformVisualizer, TranscriptDisplay",
+      "Gamification components: Badge, PointsDisplay, StreakCounter, Leaderboard",
+      "Responsive breakpoints defined: mobile (320-480), tablet (481-768), desktop (769+)",
+      "Dark mode color equivalents for all tokens",
+      "Accessibility: all components meet WCAG 2.1 AA contrast ratios"
+    ],
+    "priority": "P1",
+    "status": "done",
+    "assignee": "uiux-designer",
+    "sprint": "sprint-001"
+  },
+  {
+    "id": "STORY-008",
+    "title": "Architecture Decision Records — Foundation Phase",
+    "phase": 1,
+    "module": "Architecture",
+    "description": "As the engineering team, we need documented architectural decisions for Phase 1 so the codebase has a clear technical direction and future developers understand the rationale.",
+    "acceptance_criteria": [
+      "ADR for Modular Monolith pattern: module boundaries, project structure, dependency rules",
+      "ADR for Authentication strategy: Azure AD B2C flow, JWT structure, role claims",
+      "ADR for API design: versioning strategy, error response format, pagination convention",
+      "ADR for Database design: per-module schema, migration strategy, seed data approach",
+      "ADR for Frontend architecture: Expo managed workflow, navigation structure, state management",
+      "ADR for Cross-platform strategy: code sharing between mobile and web",
+      "Each ADR follows the template: Context, Decision, Alternatives, Consequences"
+    ],
+    "priority": "P1",
+    "status": "done",
+    "assignee": "architect",
+    "sprint": "sprint-001"
+  },
+  {
+    "id": "STORY-009",
+    "title": "Content Module — PDF Upload, Storage & Metadata",
+    "phase": 2,
+    "module": "Content",
+    "description": "As an administrator, I want to upload PDFs and have them stored with metadata so the AI pipeline can process them into lessons.",
+    "acceptance_criteria": [
+      "POST /api/v1/content/upload accepts multipart/form-data with PDF files",
+      "Uploaded PDFs stored in Azure Blob Storage container 'pdfs'",
+      "Content metadata (title, subject, chapter, grade, language) saved in SQL",
+      "Version tracking: each upload creates a new version, previous versions retained",
+      "Max file size 50MB enforced at API level",
+      "Domain event 'PdfUploaded' published to Service Bus after upload",
+      "GET /api/v1/content returns paginated list of uploaded content with filters"
+    ],
+    "priority": "P0",
+    "status": "backlog",
+    "assignee": "backend-dev-1",
+    "sprint": null
+  },
+  {
+    "id": "STORY-010",
+    "title": "AI Content Pipeline — PDF Extraction, Embeddings & Lesson Generation",
+    "phase": 2,
+    "module": "Content",
+    "description": "As an administrator, I want uploaded PDFs automatically converted into structured lessons with embeddings so content is ready for student learning.",
+    "acceptance_criteria": [
+      "Python service consumes 'PdfUploaded' event from Service Bus",
+      "Azure Document Intelligence extracts text and structure from PDF",
+      "Content chunked into sections (max 1000 tokens per chunk) with overlap 200 tokens",
+      "Azure OpenAI Embeddings (text-embedding-3-small) generated for each chunk",
+      "Embeddings stored in ChromaDB / Azure AI Search with chunk metadata",
+      "Lesson plan generated via GPT-4o: chapter summary, key concepts, explanations",
+      "Generated lesson saved back to Content Module via API",
+      "Lesson status set to 'pending_review'"
+    ],
+    "priority": "P0",
+    "status": "backlog",
+    "assignee": "backend-dev-2",
+    "sprint": null
+  },
+  {
+    "id": "STORY-011",
+    "title": "Tutor Content Validation Workflow — Approve/Reject/Modify",
+    "phase": 2,
+    "module": "Content",
+    "description": "As a tutor, I want to review AI-generated content and approve, reject, or modify it before it reaches students so educational quality is maintained.",
+    "acceptance_criteria": [
+      "PUT /api/v1/content/{id}/approve sets status to 'published' and makes content visible to students",
+      "PUT /api/v1/content/{id}/reject sets status to 'regenerating' and triggers AI re-generation",
+      "PUT /api/v1/content/{id} allows tutor to edit lesson text before publishing",
+      "All approval actions logged in audit trail with tutor ID and timestamp",
+      "Content with status 'pending_review' appears in tutor's review queue",
+      "SignalR notification sent to tutor when new content ready for review",
+      "Review history tracked per content item"
+    ],
+    "priority": "P0",
+    "status": "backlog",
+    "assignee": "backend-dev-1",
+    "sprint": null
+  },
+  {
+    "id": "STORY-012",
+    "title": "Objective Assessment Engine — MCQ, Fill-in-Blank, Match-the-Following",
+    "phase": 2,
+    "module": "Assessment",
+    "description": "As a student, I want to take automatically generated objective tests (MCQ, fill-in-blank, match-the-following) to assess my understanding.",
+    "acceptance_criteria": [
+      "AI generates 10-20 MCQs per chapter with 4 options each and correct answer",
+      "Fill-in-blank questions generated with keyword-based answer validation",
+      "Match-the-following: two columns with drag/drop pairing",
+      "POST /api/v1/assessments/generate creates assessment for a chapter",
+      "GET /api/v1/assessments/{id} returns formatted test with questions",
+      "POST /api/v1/assessments/{id}/submit accepts student answers and returns score",
+      "Scoring: instant for objective questions, percentage + per-question results",
+      "Student can retake tests; each attempt recorded with score history"
+    ],
+    "priority": "P0",
+    "status": "backlog",
+    "assignee": "backend-dev-2",
+    "sprint": null
+  },
+  {
+    "id": "STORY-013",
+    "title": "Admin Content Upload UI",
+    "phase": 2,
+    "module": "Content",
+    "description": "As an administrator, I want a simple upload interface where I can select PDFs, add metadata, and submit them for AI processing.",
+    "acceptance_criteria": [
+      "File picker supporting PDF selection from device",
+      "Metadata form: Title, Subject (dropdown), Chapter, Grade (1-12), Language (dropdown)",
+      "Upload progress bar with percentage and estimated time",
+      "Success confirmation with content ID and status 'processing'",
+      "Upload history list showing all past uploads with status (processing/pending_review/published)",
+      "Error handling for file too large (>50MB) or unsupported format",
+      "Works on web (primary for admins) and mobile"
+    ],
+    "priority": "P0",
+    "status": "backlog",
+    "assignee": "frontend-dev-2",
+    "sprint": null
+  },
+  {
+    "id": "STORY-014",
+    "title": "Tutor Content Review Interface",
+    "phase": 2,
+    "module": "Content",
+    "description": "As a tutor, I want a review interface showing pending content with the original PDF, AI-generated lesson, and approve/reject/modify actions.",
+    "acceptance_criteria": [
+      "Review queue showing all pending content with title, subject, generated date",
+      "Split view: left panel shows original PDF content, right panel shows AI-generated lesson",
+      "Approve button with confirmation dialog",
+      "Reject button with reason text field (optional)",
+      "Modify: inline text editor for editing lesson content before approving",
+      "After action, item removed from queue and next item loaded",
+      "Review history tab showing past reviews with timestamps"
+    ],
+    "priority": "P0",
+    "status": "backlog",
+    "assignee": "frontend-dev-2",
+    "sprint": null
+  },
+  {
+    "id": "STORY-015",
+    "title": "Student Assessment UI — MCQ, Fill-in-Blank, Match-the-Following",
+    "phase": 2,
+    "module": "Assessment",
+    "description": "As a student, I want to take interactive tests with multiple question types and see my results immediately.",
+    "acceptance_criteria": [
+      "MCQ screen: question text + 4 option buttons, single select, progress indicator (Q3/20)",
+      "Fill-in-blank: question with blank input field, case-insensitive matching",
+      "Match-the-following: two columns, tap left item then right item to pair, visual connection lines",
+      "Timer display per test (optional, configurable by admin)",
+      "Submit confirmation: 'Are you sure? X of 20 answered'",
+      "Results screen: total score %, per-question results (correct/incorrect), time taken",
+      "Retake button to attempt again (creates new attempt record)",
+      "All 3 question types render correctly on iOS, Android, and Web"
+    ],
+    "priority": "P0",
+    "status": "backlog",
+    "assignee": "frontend-dev-1",
+    "sprint": null
+  },
+  {
+    "id": "STORY-016",
+    "title": "Voice Tutor Agent — LangGraph Conversational Engine with Context Memory",
+    "phase": 3,
+    "module": "AI Tutor",
+    "description": "As a student, I want an AI tutor that converses naturally, remembers context across the session, and adapts explanations to my level and language.",
+    "acceptance_criteria": [
+      "LangGraph agent processes student queries with conversation memory",
+      "Context memory persists across turns: remembers topic, previous answers, student name",
+      "GPT-4o generates responses with appropriate tone (encouraging, patient for wrong answers)",
+      "Agent adapts explanation depth based on student grade and past performance",
+      "RAG retrieval: searches vector store for relevant content before generating response",
+      "Follow-up questioning: agent asks probing questions to verify understanding",
+      "Motivation/encouragement: agent celebrates correct answers, gently corrects mistakes",
+      "Student's preferred language used for all responses"
+    ],
+    "priority": "P0",
+    "status": "backlog",
+    "assignee": "backend-dev-2",
+    "sprint": null
+  },
+  {
+    "id": "STORY-017",
+    "title": "Voice Interface — Azure Speech STT/TTS with Regional Accents",
+    "phase": 3,
+    "module": "AI Tutor",
+    "description": "As a student, I want to speak to the AI tutor naturally and hear spoken responses in my regional language and accent.",
+    "acceptance_criteria": [
+      "Azure Speech STT recognizes spoken input in English, Hindi, Bengali, Tamil",
+      "Real-time speech-to-text streaming via WebSocket from mobile client",
+      "Azure Speech TTS converts AI text responses to natural speech",
+      "Regional accent support: Indian English, Hindi (various dialects), Bengali, Tamil",
+      "Voice activity detection: auto-starts listening, auto-stops after silence",
+      "Interruption handling: student can interrupt the tutor mid-response",
+      "Audio streaming back to client with minimal latency (<2s for first word)"
+    ],
+    "priority": "P0",
+    "status": "backlog",
+    "assignee": "backend-dev-2",
+    "sprint": null
+  },
+  {
+    "id": "STORY-018",
+    "title": "AI Video Generation Pipeline — Script → Narration → Render",
+    "phase": 3,
+    "module": "AI Video",
+    "description": "As a student, I want to watch automatically generated lesson videos with narration in my preferred language.",
+    "acceptance_criteria": [
+      "Script generator: converts lesson content into video script with scene descriptions",
+      "Narration: TTS generates voiceover in target language with regional accent",
+      "Video renderer: assembles slides (text + images) with synced narration audio",
+      "Video format: MP4, 720p, 3-10 minutes per lesson",
+      "Progress tracking: student's video watch progress logged",
+      "Video generation runs asynchronously (not in request path)",
+      "Generated videos stored in Azure Blob Storage, served via CDN"
+    ],
+    "priority": "P0",
+    "status": "backlog",
+    "assignee": "backend-dev-2",
+    "sprint": null
+  },
+  {
+    "id": "STORY-019",
+    "title": "Subjective Answer OCR & AI Evaluation — Handwriting + Diagrams",
+    "phase": 3,
+    "module": "Assessment AI",
+    "description": "As a student, I want to upload handwritten answers and diagrams for AI evaluation, receiving both a score and feedback.",
+    "acceptance_criteria": [
+      "Azure Document Intelligence reads handwritten text from uploaded images",
+      "GPT-4o Vision analyzes diagrams (biology, physics, chemistry) for correctness",
+      "AI compares student answer against expected answer (from content embeddings)",
+      "Score generated with rationale: what was correct, what was missing",
+      "Diagram scoring: labels, structure, relationships checked",
+      "OCR handles Indian handwriting styles (Devanagari, Bengali, Tamil scripts for language subjects)",
+      "Results displayed alongside tutor feedback when available"
+    ],
+    "priority": "P0",
+    "status": "backlog",
+    "assignee": "backend-dev-2",
+    "sprint": null
+  },
+  {
+    "id": "STORY-020",
+    "title": "Voice Tutor UI — Mic Button, Waveform, Transcript Display",
+    "phase": 3,
+    "module": "Frontend",
+    "description": "As a student, I want an intuitive voice interface with a mic button, visual waveform, and transcript of the conversation.",
+    "acceptance_criteria": [
+      "VoiceButton component with 4 states: idle, listening, processing, speaking",
+      "Waveform animation during listening and speaking states",
+      "Transcript display: text of what student said and AI response shown below",
+      "Tap-to-speak: hold mic button to talk, release to send (walkie-talkie mode)",
+      "Interrupt button: tap to stop AI from speaking and ask new question",
+      "Language selector: switch input/output language from voice UI",
+      "Permission request flow for microphone access on iOS and Android",
+      "Works on iOS, Android, and Web (Expo AV + Azure Speech SDK)"
+    ],
+    "priority": "P0",
+    "status": "backlog",
+    "assignee": "frontend-dev-1",
+    "sprint": null
+  },
+  {
+    "id": "STORY-021",
+    "title": "Video Player UI — Lesson Videos with Progress Tracking",
+    "phase": 3,
+    "module": "Frontend",
+    "description": "As a student, I want to watch lesson videos with playback controls and have my watch progress tracked.",
+    "acceptance_criteria": [
+      "Video player with play/pause, seek, volume, fullscreen controls",
+      "Progress bar tracks watched percentage, resumes from last position",
+      "Chapter markers: jump to specific sections within the video",
+      "Subtitles/captions toggle (generated from narration text)",
+      "Speed control: 0.5x, 1x, 1.5x, 2x",
+      "Quality selector: auto, 360p, 720p",
+      "Watch progress sent to backend for analytics (Phase 4)",
+      "Offline download button (placeholder for Phase 2 offline mode)"
+    ],
+    "priority": "P1",
+    "status": "backlog",
+    "assignee": "frontend-dev-1",
+    "sprint": null
+  },
+  {
+    "id": "STORY-022",
+    "title": "AI Analytics Engine — Interest, Time, Retention & Learning Patterns",
+    "phase": 4,
+    "module": "Analytics",
+    "description": "As a tutor, I want AI-detected analytics on student interests, time spent, and knowledge retention so I can personalize my mentoring.",
+    "acceptance_criteria": [
+      "Interest detection: AI analyzes which subjects/topics student engages with most based on time spent and questions asked",
+      "Time tracking: logs time per subject, chapter, session with trend-over-time aggregation",
+      "Retention metrics: compares mock test vs final assessment scores to measure knowledge decay",
+      "Learning patterns: detects study habits (time of day, session length, pace) from platform activity",
+      "GET /api/v1/analytics/students/{id}/interests returns top 5 interest areas with weights",
+      "GET /api/v1/analytics/students/{id}/time returns time breakdown by subject with trends",
+      "GET /api/v1/analytics/students/{id}/retention returns retention scores per topic",
+      "Analytics accessible per student (tutor sees own students, principal sees institution-wide)"
+    ],
+    "priority": "P0",
+    "status": "backlog",
+    "assignee": "backend-dev-1",
+    "sprint": null
+  },
+  {
+    "id": "STORY-023",
+    "title": "Notification & Approval Centers — Multi-Role Queues",
+    "phase": 4,
+    "module": "Notifications",
+    "description": "As a user, I want a notification center showing items requiring my action with direct navigation to the relevant screen.",
+    "acceptance_criteria": [
+      "Tutor notification types: content pending approval, student answer awaiting evaluation, new student assignment",
+      "Principal notification types: tutor approval requests, reassignment requests, escalations, quality flags",
+      "Super Admin notification types: final tutor approvals, platform-wide alerts, compliance exceptions",
+      "GET /api/v1/notifications returns paginated notifications filtered by role and type",
+      "PATCH /api/v1/notifications/{id}/read marks notification as read",
+      "Badge count on notification icon shows unread count",
+      "Each notification links to target action screen via deep link",
+      "Notification actions: approve, reject, acknowledge per type"
+    ],
+    "priority": "P0",
+    "status": "backlog",
+    "assignee": "backend-dev-1",
+    "sprint": null
+  },
+  {
+    "id": "STORY-024",
+    "title": "Reporting System — Cross-Role Reports",
+    "phase": 4,
+    "module": "Reporting",
+    "description": "As a principal, I want structured reports on student outcomes, tutor performance, and institution-level metrics.",
+    "acceptance_criteria": [
+      "Student report: progress %, test scores, strengths, weak areas, recommended study plan",
+      "Tutor report: student outcomes, content approval rate, student feedback ratings, engagement metrics",
+      "Principal report: institution performance summary, tutor comparison, grade-wise analytics",
+      "Super Admin report: organization-wide metrics, multi-institution comparison, platform health",
+      "Report generation triggers: on-demand via API, scheduled weekly via Hangfire/Azure Functions",
+      "Reports include charts and tables suitable for PDF export",
+      "GET /api/v1/reports/{role}/{id} returns structured report data",
+      "Time period filter: last 7 days, 30 days, this semester, custom range"
+    ],
+    "priority": "P0",
+    "status": "backlog",
+    "assignee": "backend-dev-1",
+    "sprint": null
+  },
+  {
+    "id": "STORY-025",
+    "title": "SignalR Real-Time Notification Delivery",
+    "phase": 4,
+    "module": "Notifications",
+    "description": "As a user, I want instant in-app notifications when content is ready for review or a student submits an answer.",
+    "acceptance_criteria": [
+      "SignalR hub pushes notifications to connected clients in real time",
+      "Tutor receives push when AI generates new content for review",
+      "Tutor receives push when student submits subjective answer",
+      "Principal receives push when tutor application needs approval",
+      "Student receives push when tutor provides feedback",
+      "Connection management: auto-reconnect with exponential backoff",
+      "Fallback: notifications queued when user is offline, delivered on reconnect",
+      "Works on mobile (via WebSocket) and web"
+    ],
+    "priority": "P0",
+    "status": "backlog",
+    "assignee": "backend-dev-1",
+    "sprint": null
+  },
+  {
+    "id": "STORY-026",
+    "title": "Analytics & Notification Center UIs",
+    "phase": 4,
+    "module": "Frontend",
+    "description": "As a user, I want to see analytics dashboards and notification centers integrated into my role-specific interface.",
+    "acceptance_criteria": [
+      "Student analytics view: time spent per subject, progress over time, strengths/weaknesses radar chart",
+      "Tutor notification center: list of pending reviews with approve/reject quick actions, unread badge",
+      "Principal notification center: approval queue with batch approve, escalation viewer",
+      "Super Admin notification center: platform-wide alert feed with severity badges",
+      "Analytics charts: bar charts for subject scores, line charts for progress trends, pie for time distribution",
+      "All notification centers include: filter by type, search, mark all read, pull-to-refresh",
+      "Responsive: works on mobile, tablet, and web"
+    ],
+    "priority": "P1",
+    "status": "backlog",
+    "assignee": "frontend-dev-1",
+    "sprint": null
+  },
+  {
+    "id": "STORY-027",
+    "title": "Security Hardening — Auth, Rate Limiting, Audit Logging, Input Sanitization",
+    "phase": 5,
+    "module": "Security",
+    "description": "As a platform operator, I want hardened security across all services so student data is protected and the platform passes security review.",
+    "acceptance_criteria": [
+      "JWT validation: token expiration, signature verification, issuer validation enforced",
+      "Rate limiting per endpoint per role via API Management policies or ASP.NET middleware",
+      "Audit logging: all approval actions, content changes, user role changes logged immutably",
+      "Input sanitization: XSS prevention on all user inputs, SQL injection prevention via EF Core parameterization",
+      "HTTPS enforced: all endpoints reject HTTP, HSTS header set",
+      "CORS restricted to known origins in staging/production",
+      "Security headers: X-Content-Type-Options, X-Frame-Options, Content-Security-Policy",
+      "Dependency audit: check for known vulnerabilities in NuGet/npm packages"
+    ],
+    "priority": "P0",
+    "status": "backlog",
+    "assignee": "backend-dev-1",
+    "sprint": null
+  },
+  {
+    "id": "STORY-028",
+    "title": "Performance & Load Testing — Caching, CDN, Query Optimization",
+    "phase": 5,
+    "module": "Infrastructure",
+    "description": "As a platform operator, I want the system to handle pilot-scale load (500 concurrent students) with acceptable response times.",
+    "acceptance_criteria": [
+      "Redis caching for hot dashboard queries, assessment results, and frequently accessed content",
+      "Azure CDN configured for static assets, videos, and generated images",
+      "EF Core query optimization: no N+1 queries, proper indexing on foreign keys",
+      "Load test: k6/Artillery script simulating 500 concurrent students",
+      "Dashboard load: P50 < 200ms, P95 < 500ms, P99 < 1s at pilot scale",
+      "Assessment submission: P50 < 100ms, P95 < 300ms",
+      "Content upload: file uploads under 10s for 50MB files",
+      "Response compression (gzip/brotli) enabled on all API responses"
+    ],
+    "priority": "P0",
+    "status": "backlog",
+    "assignee": "devops",
+    "sprint": null
+  },
+  {
+    "id": "STORY-029",
+    "title": "Production Environment Setup — Staging + Prod AKS, Key Vault, Monitoring",
+    "phase": 5,
+    "module": "Infrastructure",
+    "description": "As a platform operator, I want production-grade infrastructure with staging pre-release validation and comprehensive monitoring.",
+    "acceptance_criteria": [
+      "Staging AKS: 2-node cluster mirroring production at reduced scale",
+      "Production AKS: 3-node pool with auto-scaling, geo-redundant storage",
+      "Azure Key Vault: all secrets, connection strings, API keys stored securely",
+      "Azure Monitor + Application Insights: centralized logging, distributed tracing across services",
+      "Grafana dashboards: API response times, error rates, AI service health, student activity",
+      "Alert rules: API error rate > 1%, AI service latency > 5s, DB CPU > 80%, 5xx spike",
+      "Backup strategy: SQL geo-replication, Cosmos multi-region, Blob soft delete",
+      "Staging pipeline: deploy from main, run integration tests, promote to prod on pass"
+    ],
+    "priority": "P0",
+    "status": "backlog",
+    "assignee": "devops",
+    "sprint": null
+  },
+  {
+    "id": "STORY-030",
+    "title": "Platform Hardening — Error Handling, Health Checks, Retry Policies, Graceful Shutdown",
+    "phase": 5,
+    "module": "Infrastructure",
+    "description": "As a platform operator, I want the platform to handle failures gracefully with proper error handling and self-healing capabilities.",
+    "acceptance_criteria": [
+      "Global exception handler: all unhandled exceptions return RFC 7807 Problem Details, never raw stack traces",
+      "Health check endpoints: /health on every service (API, AI services), /health/ready for readiness probes",
+      "Retry policies: Polly for transient failures (SQL connection, Service Bus, OpenAI API calls) with exponential backoff",
+      "Circuit breaker: OpenAI API calls break after 5 consecutive failures, reset after 30s",
+      "Graceful shutdown: SIGTERM handled, in-flight requests completed within 30s timeout",
+      "Liveness/readiness probes for Kubernetes configured",
+      "Request timeout: 30s default, 120s for AI/video endpoints"
+    ],
+    "priority": "P0",
+    "status": "backlog",
+    "assignee": "backend-dev-1",
+    "sprint": null
+  },
+  {
+    "id": "STORY-031",
+    "title": "Pilot Rollout — Environment Configs, Seed Data, Launch Checklist",
+    "phase": 5,
+    "module": "DevOps",
+    "description": "As a platform operator, I want to deploy the pilot to a single institution (~500 students) with seed data and a verified launch checklist.",
+    "acceptance_criteria": [
+      "Environment-specific configs: appsettings.Development.json, appsettings.Staging.json, appsettings.Production.json",
+      "Seed data: sample subjects (Math/Science/English/Social Studies), sample chapters, sample questions",
+      "Database migration scripts ready for all environments",
+      "Launch checklist: all security items verified, load test passed, backup configured, alerts active",
+      "Rollback plan: documented procedure for reverting to previous deployment",
+      "Post-launch monitoring dashboard with real-time student activity, API health, AI usage, costs",
+      "Bug tracking: known issues documented, P0/P1 bugs fixed before launch",
+      "Pilot institution onboarding guide"
+    ],
+    "priority": "P0",
+    "status": "backlog",
+    "assignee": "devops",
+    "sprint": null
+  }
+]

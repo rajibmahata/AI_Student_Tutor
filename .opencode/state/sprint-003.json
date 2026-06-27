@@ -1,0 +1,18 @@
+{
+  "sprint": "sprint-003",
+  "phase": 3,
+  "phase_name": "AI Tutor & Voice",
+  "start_date": "2026-06-26",
+  "end_date": "2026-06-26",
+  "status": "completed",
+  "stories": ["STORY-016","STORY-017","STORY-018","STORY-019","STORY-020","STORY-021"],
+  "tasks": [
+    { "id": "TASK-029", "story": "STORY-016", "description": "LangGraph Voice Tutor Agent", "assignee": "backend-dev-2", "status": "done", "artifacts": ["ai-services/tutor-agent/"], "completed_at": "2026-06-26" },
+    { "id": "TASK-030", "story": "STORY-017", "description": "Voice Interface — STT/TTS/WebSocket", "assignee": "backend-dev-2", "status": "done", "artifacts": ["ai-services/tutor-agent/"], "completed_at": "2026-06-26" },
+    { "id": "TASK-031", "story": "STORY-018", "description": "AI Video Generation Pipeline", "assignee": "backend-dev-2", "status": "done", "artifacts": ["ai-services/video-service/"], "completed_at": "2026-06-26" },
+    { "id": "TASK-032", "story": "STORY-019", "description": "Subjective Answer OCR & AI Evaluation", "assignee": "backend-dev-2", "status": "done", "artifacts": ["ai-services/assessment-ai/ocr/"], "completed_at": "2026-06-26" },
+    { "id": "TASK-033", "story": "STORY-020", "description": "Voice Tutor UI + VoiceButton component", "assignee": "frontend-dev-1", "status": "done", "artifacts": ["app/modules/shared/voice-engine/", "app/modules/student/learning-journey/VoiceTutorScreen.tsx"], "completed_at": "2026-06-26" },
+    { "id": "TASK-034", "story": "STORY-021", "description": "Video Player UI with chapters, subtitles, speed control", "assignee": "frontend-dev-1", "status": "done", "artifacts": ["app/modules/student/learning-journey/VideoPlayerScreen.tsx"], "completed_at": "2026-06-26" },
+    { "id": "TASK-035", "story": null, "description": "QA: Voice tutor flow, STT/TTS, video pipeline, OCR accuracy", "assignee": "qa-functional", "status": "done", "artifacts": [".opencode/state/qa-summary-s003.md"], "completed_at": "2026-06-26" }
+  ]
+}

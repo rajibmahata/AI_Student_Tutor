@@ -1,0 +1,60 @@
+version: '3.8'
+
+services:
+  sql:
+    image: mcr.microsoft.com/azure-sql-edge
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "DevPassword123!"
+    ports:
+      - "1433:1433"
+    volumes:
+      - sql-data:/var/opt/mssql
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    ports:
+      - "8080:8080"
+    depends_on:
+      - sql
+      - redis
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__Default: "Server=sql,1433;Database=AiStudentTutor;User Id=sa;Password=DevPassword123!;TrustServerCertificate=true;Encrypt=false"
+      ConnectionStrings__Redis: "redis:6379"
+      Jwt__SecretKey: "AiStudentTutor-Dev-SecretKey-Min-32-Characters!"
+      Jwt__Issuer: "ai-student-tutor"
+      Jwt__Audience: "ai-student-tutor-app"
+    restart: unless-stopped
+
+  ai-services:
+    build:
+      context: .
+      dockerfile: Dockerfile.ai
+    ports:
+      - "8000:8000"
+    depends_on:
+      - api
+    environment:
+      ENVIRONMENT: Development
+      AZURE_OPENAI_ENDPOINT: "${AZURE_OPENAI_ENDPOINT:-}"
+      AZURE_OPENAI_KEY: "${AZURE_OPENAI_KEY:-}"
+      AZURE_SPEECH_KEY: "${AZURE_SPEECH_KEY:-}"
+      AZURE_SPEECH_REGION: "${AZURE_SPEECH_REGION:-}"
+      AZURE_DOC_INTELLIGENCE_ENDPOINT: "${AZURE_DOC_INTELLIGENCE_ENDPOINT:-}"
+      AZURE_DOC_INTELLIGENCE_KEY: "${AZURE_DOC_INTELLIGENCE_KEY:-}"
+      SERVICE_BUS_CONNECTION_STRING: "${SERVICE_BUS_CONNECTION_STRING:-}"
+    restart: unless-stopped
+
+volumes:
+  sql-data:
+  redis-data:
