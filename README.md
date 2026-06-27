@@ -1,5 +1,26 @@
 # AI Student Tutor — Local Development Guide
 
+## Quick Start (Windows)
+
+```batch
+# Interactive menu (recommended)
+run.bat
+
+# Or start everything directly
+run.bat --all
+```
+
+```powershell
+# PowerShell interactive menu
+.\run.ps1
+
+# Start all services
+.\run.ps1 -All
+
+# Test endpoints
+.\run.ps1 -Test
+```
+
 ## Architecture
 
 | Layer | Technology | Notes |
@@ -89,12 +110,50 @@ curl http://localhost:5000/api/v1/identity/users/123 \
   -H "Authorization: Bearer YOUR_TOKEN_HERE"
 ```
 
-### Database — Azure SQL Server Only
+### Database — SQL Server (Local Dev) vs Azure SQL (Production)
 
-All data (users, content, assessments, chat history, analytics, notifications) is stored in a **single Azure SQL Database**. No Cosmos DB or other document databases are used. This simplifies:
-- Development (one connection string)
-- DevOps (one database to backup, migrate, monitor)
-- Cost (no Cosmos RU/s charges)
+| Environment | Database | Connection |
+|-------------|----------|------------|
+| **Local Dev (Windows Auth)** | SQL Server Express | `Server=RAJIB\SQLEXPRESS;Trusted_Connection=true` |
+| **Local Dev (SQL Auth)** | SQL Server / Docker | `Server=localhost;User Id=sa;Password=...` |
+| **Docker** | azure-sql-edge (container) | `Server=sql;User Id=sa;Password=...` |
+| **Staging** | Azure SQL Database | `Server=tcp:sql-ai-tutor-staging.database.windows.net` |
+| **Production** | Azure SQL Database (Azure AD auth) | `Server=tcp:sql-ai-tutor-prod.database.windows.net;Authentication=Active Directory Default` |
+
+**All data** (users, content, assessments, chat history, analytics, notifications) is stored in a **single SQL database** — no Cosmos DB or document databases.
+
+**Current local setup** (already configured in `appsettings.json`):
+```
+Server=RAJIB\SQLEXPRESS
+Database=AiStudentTutor
+Authentication: Windows (Trusted_Connection=true)
+```
+
+> To switch to SQL authentication or Docker, change the connection string in `appsettings.Development.json`.
+
+### Local SQL Server Setup
+
+**Option 1: Your existing instance (Windows Auth)** — already configured
+```json
+"Server=RAJIB\\SQLEXPRESS;Database=AiStudentTutor;Trusted_Connection=true;TrustServerCertificate=true"
+```
+
+**Option 2: Docker** (no local install needed)
+```bash
+docker run -d --name sql-local \
+  -e "ACCEPT_EULA=Y" \
+  -e "MSSQL_SA_PASSWORD=DevPassword123!" \
+  -p 1433:1433 \
+  mcr.microsoft.com/azure-sql-edge
+```
+
+**Option 3: SQL Server Express / Developer Edition**
+[Download SQL Server](https://www.microsoft.com/en-us/sql-server/sql-server-downloads)
+
+**Create the database** (via SQL Server Management Studio or Azure Data Studio):
+```sql
+CREATE DATABASE AiStudentTutor;
+```
 
 ---
 
@@ -356,18 +415,17 @@ export DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1
 
 ## 10. Environment Variables Reference
 
-| Variable | Service | Required | Description |
-|----------|---------|----------|-------------|
-| `ASPNETCORE_ENVIRONMENT` | .NET API | Yes | `Development`, `Staging`, `Production` |
-| `AzureAdB2C__Instance` | .NET API | Production | B2C tenant URL |
-| `AzureAdB2C__ClientId` | .NET API | Production | B2C application ID |
-| `ConnectionStrings__Default` | .NET API | Production | SQL Server connection string |
-| `ConnectionStrings__Redis` | .NET API | Production | Redis connection string |
-| `AZURE_OPENAI_ENDPOINT` | AI Services | Production | Azure OpenAI endpoint |
-| `AZURE_OPENAI_KEY` | AI Services | Production | Azure OpenAI API key |
-| `AZURE_SPEECH_KEY` | AI Services | Production | Azure Speech key |
-| `AZURE_SPEECH_REGION` | AI Services | Production | Azure region (e.g. centralindia) |
-| `EXPO_PUBLIC_API_URL` | Frontend | Yes | API base URL |
+| Variable | Service | Env | Required | Description |
+|----------|---------|-----|----------|-------------|
+| `ASPNETCORE_ENVIRONMENT` | API | All | Yes | `Development`, `Staging`, `Production` |
+| `Jwt__SecretKey` | API | All | Yes | Min 32 chars. In production: set via Key Vault |
+| `ConnectionStrings__Default` | API | All | Yes | SQL Server: localhost (dev) or Azure SQL (staging/prod) |
+| `ConnectionStrings__Redis` | API | All | Yes | Redis: localhost:6379 (dev) or Azure Redis (staging/prod) |
+| `AZURE_OPENAI_ENDPOINT` | AI Services | All | Staging/Prod | Azure OpenAI resource endpoint |
+| `AZURE_OPENAI_KEY` | AI Services | All | Staging/Prod | Azure OpenAI API key |
+| `AZURE_SPEECH_KEY` | AI Services | All | Staging/Prod | Azure Speech Services key |
+| `AZURE_SPEECH_REGION` | AI Services | All | Staging/Prod | Azure region (e.g. centralindia) |
+| `EXPO_PUBLIC_API_URL` | Frontend | All | Yes | API base URL (http://localhost:5000 for dev) |
 
 ---
 

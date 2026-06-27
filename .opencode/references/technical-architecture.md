@@ -30,7 +30,7 @@ The backend follows a **Modular Monolith** pattern for the core domain (Identity
 | **Client Layer** | React Native (Expo) — iOS, Android, Web | Student, Tutor, Principal, Super Admin experiences from one codebase. |
 | **API Gateway Layer** | Azure API Management + Azure AD B2C | Single entry point, routing, rate limiting, authentication, and authorization. |
 | **Application Layer** | .NET 8 Modular Monolith (core) + Python FastAPI (AI services) | Business logic, domain rules, and AI processing pipelines. |
-| **Data & AI Infrastructure** | Azure SQL, Cosmos DB, Blob Storage, Redis, Azure OpenAI, Cognitive Services | Persistence, caching, vector search, and AI model access. |
+| **Data & AI Infrastructure** | Azure SQL (production) / SQL Server (local), Blob Storage, Redis, Azure OpenAI, Cognitive Services | Persistence, caching, vector search, and AI model access. |
 
 ---
 
@@ -75,8 +75,8 @@ The backend follows a **Modular Monolith** pattern for the core domain (Identity
 
 | Concern | Technology | Purpose |
 |---|---|---|
-| **Relational Data** | Azure SQL Database | Users, roles, enrollments, assessments, structured transactional data. |
-| **Document / Flexible Data** | Azure Cosmos DB | Chat history, AI conversation context, flexible content metadata. |
+| **Relational Data** | Azure SQL Database (production) / SQL Server (local dev) | Users, roles, enrollments, assessments, chat history, notifications, analytics — ALL data in one database. |
+| **File / Media Storage** | Azure Blob Storage + Azure CDN | PDFs, generated videos, audio narration, uploaded answer images. |
 | **Vector Store** | Azure AI Search / ChromaDB | Semantic search over course content for RAG-based lesson generation. |
 | **File / Media Storage** | Azure Blob Storage + Azure CDN | PDFs, generated videos, audio narration, uploaded answer images. |
 | **Caching** | Azure Cache for Redis | Session state, hot dashboard queries, rate limiting. |
@@ -209,7 +209,7 @@ The backend follows a **Modular Monolith** pattern for the core domain (Identity
 |---|---|
 | **Core API** | Stateless .NET services run in AKS pods behind a load balancer; auto-scale on CPU/request volume. |
 | **AI Microservices** | Each AI service (video, OCR, embeddings, tutor agent) scales independently based on Service Bus queue depth. |
-| **Database** | Azure SQL with read replicas for reporting/analytics queries; Cosmos DB auto-scales RU/s for conversational data. |
+| **Database** | Azure SQL with read replicas for reporting/analytics queries. |
 | **Caching** | Redis absorbs repeated dashboard/report reads, reducing database load during peak usage. |
 | **CDN** | Generated videos and static assets served via Azure CDN, keeping media delivery off the application servers. |
 
@@ -217,7 +217,7 @@ The backend follows a **Modular Monolith** pattern for the core domain (Identity
 
 | Environment | Topology | Purpose |
 |---|---|---|
-| **Dev** | Single AKS namespace, shared SQL/Cosmos instances | Fast iteration, feature branches deployed via GitHub Actions |
+| **Dev** | Single AKS namespace, shared SQL instances | Fast iteration, feature branches deployed via GitHub Actions |
 | **Staging** | Mirrors production topology at reduced scale | Pre-release validation, load testing |
 | **Production** | Multi-zone AKS, geo-redundant storage, autoscaled AI pods | High availability, regional failover |
 

@@ -1,5 +1,8 @@
+using System.Text.Json.Serialization;
+
 namespace AiStudentTutor.Modules.Identity.Domain;
 
+[JsonConverter(typeof(JsonStringEnumConverter))]
 public enum UserRole
 {
     Student,

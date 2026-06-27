@@ -1,6 +1,7 @@
 version: '3.8'
 
 services:
+  # Local SQL Server (azure-sql-edge — mirrors Azure SQL API)
   sql:
     image: mcr.microsoft.com/azure-sql-edge
     environment:
@@ -11,6 +12,7 @@ services:
     volumes:
       - sql-data:/var/opt/mssql
 
+  # Local Redis Cache
   redis:
     image: redis:7-alpine
     ports:
@@ -18,6 +20,7 @@ services:
     volumes:
       - redis-data:/data
 
+  # .NET 8 API — connects to local SQL + Redis
   api:
     build:
       context: .
@@ -29,13 +32,17 @@ services:
       - redis
     environment:
       ASPNETCORE_ENVIRONMENT: Development
+      # Local SQL Server (Docker service name = hostname)
       ConnectionStrings__Default: "Server=sql,1433;Database=AiStudentTutor;User Id=sa;Password=DevPassword123!;TrustServerCertificate=true;Encrypt=false"
+      # Local Redis (Docker service name)
       ConnectionStrings__Redis: "redis:6379"
+      # JWT config for local development
       Jwt__SecretKey: "AiStudentTutor-Dev-SecretKey-Min-32-Characters!"
       Jwt__Issuer: "ai-student-tutor"
       Jwt__Audience: "ai-student-tutor-app"
     restart: unless-stopped
 
+  # Python AI Services — connects to Azure AI APIs
   ai-services:
     build:
       context: .
@@ -46,13 +53,13 @@ services:
       - api
     environment:
       ENVIRONMENT: Development
+      # Azure AI credentials (set via .env or shell)
       AZURE_OPENAI_ENDPOINT: "${AZURE_OPENAI_ENDPOINT:-}"
       AZURE_OPENAI_KEY: "${AZURE_OPENAI_KEY:-}"
       AZURE_SPEECH_KEY: "${AZURE_SPEECH_KEY:-}"
       AZURE_SPEECH_REGION: "${AZURE_SPEECH_REGION:-}"
       AZURE_DOC_INTELLIGENCE_ENDPOINT: "${AZURE_DOC_INTELLIGENCE_ENDPOINT:-}"
       AZURE_DOC_INTELLIGENCE_KEY: "${AZURE_DOC_INTELLIGENCE_KEY:-}"
-      SERVICE_BUS_CONNECTION_STRING: "${SERVICE_BUS_CONNECTION_STRING:-}"
     restart: unless-stopped
 
 volumes:

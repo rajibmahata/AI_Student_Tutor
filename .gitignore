@@ -1,0 +1,112 @@
+# ======================================
+# .NET
+# ======================================
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.userprefs
+.vs/
+packages/
+*.nupkg
+TestResults/
+*.dotCover
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+
+# ======================================
+# React Native / Node.js
+# ======================================
+node_modules/
+.expo/
+dist/
+web-build/
+*.js.map
+*.tsbuildinfo
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.jest/
+
+# ======================================
+# Python
+# ======================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ======================================
+# IDE / Editor
+# ======================================
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+*.orig
+
+# Keep some .vscode settings
+.vscode/settings.json
+.vscode/tasks.json
+.vscode/launch.json
+.vscode/extensions.json
+
+# ======================================
+# Docker
+# ======================================
+# Keep Dockerfiles and docker-compose
+# Ignore generated docker volumes/data
+docker/data/
+*.tar
+
+# ======================================
+# Environment & Secrets
+# ======================================
+.env
+*.env
+appsettings.*.local.json
+
+# ======================================
+# Build / Output
+# ======================================
+/build/
+/output/
+/publish/
+/temp/
+/tmp/
+
+# ======================================
+# Logs
+# ======================================
+logs/
+*.log
+/log/
+
+# ======================================
+# OS
+# ======================================
+Desktop.ini
+ehthumbs.db
+Icon?
+
+# ======================================
+# Truncation outputs (opencode)
+# ======================================
+*.truncated

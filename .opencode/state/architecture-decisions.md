@@ -109,35 +109,50 @@ Standardize on these API conventions:
 
 ---
 
-## ADR-004: Database Design Strategy — SQL Server Only
+## ADR-004: Database Design Strategy — SQL Server (Local Dev) + Azure SQL (Production)
 
-**Date:** 2026-06-26
-**Status:** Accepted (Revised 2026-06-27)
+**Date:** 2026-06-27
+**Status:** Accepted
 **Phase:** 1
 **Module:** Architecture (Cross-cutting)
 
 ### Context
-The platform needs to store structured transactional data (users, enrollments, assessments, content, chat history, notifications, analytics). All data is relational in nature with clear relationships.
+The platform needs to store structured data (users, students, tutors, content, assessments, chat history, notifications, analytics). All data is relational. We need a database strategy that works for local development and scales to Azure production.
 
 ### Decision
-**Single Azure SQL Database** for all persistent data:
-- All structured data stored in one SQL database: users, roles, students, tutors, content, assessments, scores, notifications, approvals, chat history, analytics
-- EF Core code-first migrations, one migration assembly
+**Single SQL Server database** for all environments, with environment-specific connection strings:
+
+- **Local Development** (appsettings.json / appsettings.Development.json):
+  - Local SQL Server or SQL Server Express, OR Docker `azure-sql-edge` container
+  - Connection: `Server=localhost,1433;Database=AiStudentTutor;User Id=sa;Password=...;TrustServerCertificate=true`
+  - SQL authentication (username/password)
+
+- **Docker** (docker-compose.yml):
+  - `mcr.microsoft.com/azure-sql-edge` container (mirrors Azure SQL API)
+  - Connection: `Server=sql,1433;Database=AiStudentTutor;User Id=sa;Password=...` (Docker service name as host)
+
+- **Staging** (appsettings.Staging.json):
+  - Azure SQL Database (Basic tier)
+  - Connection: `Server=tcp:sql-ai-tutor-staging.database.windows.net;...`
+
+- **Production** (appsettings.Production.json):
+  - Azure SQL Database (Standard S2 tier, geo-replicated)
+  - Azure AD authentication (no passwords): `Authentication=Active Directory Default`
+  - JWT secret key stored in Azure Key Vault, injected via environment variable
+
+- **EF Core** code-first migrations per module schema
 - Per-module DbContext with separate schema (`Identity`, `Students`, `Tutors`, `Content`, `Assessment`, `Analytics`, `Notifications`, `Reporting`)
 - No cross-module JOINs — use API calls or MediatR queries (in-process)
-- Chat history stored as rows in SQL (simple table: session_id, sender_role, message_text, timestamp) — sufficient for pilot scale
-- AI conversation context stored alongside user sessions in SQL
-- Migration strategy: EF Core code-first. One `Migrations` project per module. Seed data in `OnModelCreating`. Run migrations at startup in Dev, via CI/CD in Staging/Prod.
 
 ### Alternatives Considered
-- **Azure Cosmos DB**: Rejected — adds operational complexity of managing two databases. Chat/conversation data is low-volume at pilot scale (~500 students) and fits comfortably in SQL. Cosmos DB RU/s costs are unpredictable.
-- **PostgreSQL**: Rejected — team has stronger .NET/EF Core + SQL Server experience. Azure SQL's built-in features (Always Encrypted, read replicas) align with compliance needs.
-- **MongoDB**: Rejected — relational data (users, assessments, content) benefits from SQL's ACID guarantees, joins, and constraints.
+- **Cosmos DB**: Rejected — adds operational complexity. Single SQL database is simpler to develop, backup, and monitor. All data is relational.
+- **PostgreSQL**: Rejected — team has stronger .NET/EF Core + SQL Server experience.
+- **MongoDB**: Rejected — relational data benefits from SQL's ACID guarantees.
 
 ### Consequences
-- **Positive**: Single database to manage, backup, and monitor. EF Core gives type-safety and migration management. Simplified DevOps — one connection string, one health check. Lower infrastructure cost (no Cosmos RU/s charges).
-- **Negative**: Chat history could grow large at scale (mitigated by archiving old conversations). JSON columns may be needed for flexible content metadata. No auto-scaling throughput (must vertically scale SQL).
-- **Risks**: Single database is a single point of failure — mitigated by Azure SQL geo-replication and point-in-time restore. Schema changes need careful migration sequencing across modules.
+- **Positive**: Single database type across all environments. Local dev uses same SQL API as production (azure-sql-edge). EF Core gives type-safety and migration management. No Cosmos RU/s costs.
+- **Negative**: Must manage SQL Server instance locally (or use Docker). No auto-scaling throughput in local dev. Single point of failure in production — mitigated by geo-replication.
+- **Risks**: Schema changes need careful migration sequencing across modules. Production Azure AD auth requires proper managed identity setup.
 
 ---
 
