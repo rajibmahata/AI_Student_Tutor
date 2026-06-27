@@ -1,5 +1,5 @@
-import React, { useState, useRef } from 'react';
-import { View, Text, TouchableOpacity, Slider, StyleSheet, Platform } from 'react-native';
+import React, { useState } from 'react';
+import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Card } from '../../shared/components/Card';
 
@@ -74,16 +74,15 @@ export function VideoPlayerScreen({ route }: any) {
         </View>
 
         <View style={styles.progressArea}>
-          <Slider
-            style={styles.slider}
-            minimumValue={0}
-            maximumValue={duration}
-            value={currentTime}
-            onValueChange={setCurrentTime}
-            minimumTrackTintColor="#4F46E5"
-            maximumTrackTintColor="#E5E5E5"
-            thumbTintColor="#4F46E5"
-          />
+          <TouchableOpacity
+            style={styles.progressBarContainer}
+            onPress={() => {}}
+            activeOpacity={0.7}
+          >
+            <View style={styles.progressBar}>
+              <View style={[styles.progressFill, { width: `${(currentTime / duration) * 100}%` }]} />
+            </View>
+          </TouchableOpacity>
           <View style={styles.timeRow}>
             <Text style={styles.timeText}>{formatTime(currentTime)}</Text>
             <Text style={styles.timeText}>{formatTime(duration)}</Text>
@@ -154,7 +153,8 @@ const styles = StyleSheet.create({
   videoTitle: { fontSize: 18, fontWeight: '600', color: '#171717' },
   chapterLabel: { fontSize: 13, color: '#4F46E5', marginTop: 4, fontWeight: '500' },
   progressArea: { paddingHorizontal: 16, backgroundColor: '#FFFFFF', paddingBottom: 4 },
-  slider: { width: '100%', height: 40 },
+  progressBarContainer: { paddingVertical: 8 },
+  progressBar: { height: 4, backgroundColor: '#E5E5E5', borderRadius: 2 },
   timeRow: { flexDirection: 'row', justifyContent: 'space-between', marginTop: -8 },
   timeText: { fontSize: 12, color: '#737373' },
   controlsRow: { flexDirection: 'row', justifyContent: 'space-around', padding: 12, backgroundColor: '#FFFFFF', borderBottomWidth: 1, borderBottomColor: '#E5E5E5' },

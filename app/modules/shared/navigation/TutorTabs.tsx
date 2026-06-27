@@ -1,9 +1,18 @@
 import React from 'react';
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { View, Text } from 'react-native';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { TutorDashboard } from '../../tutor/dashboard/TutorDashboard';
 
 const Tab = createBottomTabNavigator();
+
+function PlaceholderScreen({ route }: any) {
+  return (
+    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#FAFAFA' }}>
+      <Text style={{ fontSize: 18, color: '#737373' }}>{route.name}</Text>
+      <Text style={{ fontSize: 14, color: '#A3A3A3', marginTop: 8 }}>Coming Soon</Text>
+    </View>
+  );
+}
 
 export function TutorTabs() {
   return (
@@ -21,8 +30,4 @@ export function TutorTabs() {
       <Tab.Screen name="Profile" component={PlaceholderScreen} options={{ tabBarLabel: 'Profile' }} />
     </Tab.Navigator>
   );
-}
-
-function PlaceholderScreen() {
-  return <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}><Text>Coming Soon</Text></View>;
 }

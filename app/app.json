@@ -25,6 +25,9 @@
       "expo-secure-store",
       "expo-av"
     ],
+    "experiments": {
+      "typedRoutes": false
+    },
     "extra": {
       "eas": {
         "projectId": "placeholder"

@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { View, Text, TextInput, TouchableOpacity, ScrollView, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Card } from '../../shared/components/Card';
 import { CircularProgress } from '../../shared/components/CircularProgress';
+import { Badge } from '../../shared/components/Badge';
 
 interface McqQuestion {
   id: string; type: 'MCQ'; text: string; options: { label: string; text: string }[]; points: number;
